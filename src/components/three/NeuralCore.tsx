@@ -196,6 +196,7 @@ export default function NeuralCore() {
         frameloop={visible ? "always" : "never"}
         eventSource={typeof document !== "undefined" ? document.body : undefined}
         eventPrefix="client"
+        fallback={<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(167,139,250,.22),rgba(34,211,238,.08)_35%,transparent_60%)]" />}
       >
         <Core count={count} />
       </Canvas>

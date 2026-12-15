@@ -1,12 +1,23 @@
 {
-  "name": "portfolio",
-  "version": "0.1.0",
+  "name": "nirmana-dev-portfolio-web",
+  "version": "1.0.0",
   "private": true,
+  "description": "Animated developer portfolio of Shehan Nirmana — Next.js 16, React Three Fiber, GSAP, Lenis and Tailwind CSS v4.",
+  "author": "Shehan Nirmana <shehanwarnasooriya@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nirmana-KAS/Nirmana-Dev-Portfolio-Web.git"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.1",
