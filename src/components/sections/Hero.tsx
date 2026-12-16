@@ -8,6 +8,7 @@ import { useClock, useIntroDone } from "@/hooks/useIntro";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { ScrambleText } from "@/components/ui/TextFx";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { HeroPortrait } from "./HeroPortrait";
 
 const NeuralCore = dynamic(() => import("@/components/three/NeuralCore"), {
   ssr: false,
@@ -56,7 +57,7 @@ export function Hero() {
       <div className="pointer-events-none absolute -left-40 top-1/3 -z-20 h-[38rem] w-[38rem] rounded-full bg-violet/10 blur-[120px]" />
       <div className="pointer-events-none absolute -right-20 -top-20 -z-20 h-[30rem] w-[30rem] rounded-full bg-cyan/10 blur-[120px]" />
 
-      <div className="absolute bottom-[-12%] right-[-30%] top-[34%] -z-10 w-[130%] opacity-45 md:inset-y-0 md:right-[-8%] md:w-[68%] md:opacity-100">
+      <div className="absolute bottom-[-12%] right-[-30%] top-[34%] -z-10 w-[130%] opacity-45 md:bottom-[22%] md:right-[-10%] md:top-[-14%] md:w-[64%] md:opacity-100">
         <motion.div
           className="absolute inset-0"
           initial={{ opacity: 0, scale: 0.85 }}
@@ -66,6 +67,7 @@ export function Hero() {
           <NeuralCore />
         </motion.div>
       </div>
+      <HeroPortrait />
 
       <div className="container-x flex flex-1 flex-col justify-center">
         <motion.div {...fade(0.1)} className="mb-8 inline-flex w-fit items-center gap-3 rounded-full border border-line bg-panel/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted backdrop-blur">

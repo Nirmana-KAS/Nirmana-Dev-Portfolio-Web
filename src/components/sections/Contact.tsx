@@ -9,6 +9,7 @@ import { TechIcon } from "@/components/ui/TechIcon";
 import { linkedinPath } from "@/lib/icons";
 import { useClock } from "@/hooks/useIntro";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { ContactFigure } from "./ContactFigure";
 
 function SocialIcon({ icon }: { icon: string }) {
   if (icon === "linkedin")
@@ -47,16 +48,17 @@ export function Contact() {
       <div className="grid-bg pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_50%_100%,black,transparent_70%)]" />
       <div className="pointer-events-none absolute bottom-[-20rem] left-1/2 -z-10 h-[40rem] w-[60rem] -translate-x-1/2 rounded-full bg-violet/15 blur-[160px]" />
 
-      <div className="container-x">
+      <div className="container-x relative">
+        <ContactFigure />
         <p className="eyebrow mb-8">07 — Contact</p>
-        <h2 className="text-[clamp(3rem,10vw,9.5rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
+        <h2 className="relative z-10 text-[clamp(3rem,10vw,9.5rem)] font-semibold leading-[0.9] tracking-[-0.055em] lg:text-[7.2vw]">
           <RevealText text="Let's build" />
           <br />
           <RevealText text="something" className="font-serif font-normal italic tracking-[-0.02em]" wordClassName="text-gradient pr-[0.06em]" delay={0.1} />{" "}
           <RevealText text="real." delay={0.2} />
         </h2>
 
-        <div className="mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+        <div className="mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between lg:pr-[30%]">
           <p className="max-w-md text-lg text-muted">
             Have a product, an AI idea, an ERP headache or a security review in mind? I reply within a day.
           </p>
@@ -88,7 +90,7 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-wrap gap-3">
+        <div className="mt-20 flex flex-wrap gap-3 pb-6 lg:pr-[30%]">
           {site.socials.map((s) => (
             <a
               key={s.label}

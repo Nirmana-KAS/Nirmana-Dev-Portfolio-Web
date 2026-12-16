@@ -31,16 +31,19 @@
 
 <table>
   <tr>
-    <td width="50%"><img alt="Hero with WebGL neural core" src="./.github/assets/screenshots/hero.webp" /><p align="center"><sub><b>Hero</b> · 14k-particle GLSL shader that reacts to the cursor</sub></p></td>
+    <td width="50%"><img alt="Hero with portrait in front of the WebGL neural core" src="./.github/assets/screenshots/hero.webp" /><p align="center"><sub><b>Hero</b> · cut-out portrait with rim light in front of a 14k-particle GLSL core</sub></p></td>
+    <td width="50%"><img alt="Particle portrait built from 24k WebGL points" src="./.github/assets/screenshots/about.webp" /><p align="center"><sub><b>About</b> · ~24k-point particle portrait sampled from a photo; repels the cursor, scans to the real photo</sub></p></td>
+  </tr>
+  <tr>
     <td width="50%"><img alt="Pinned horizontal work gallery" src="./.github/assets/screenshots/work.webp" /><p align="center"><sub><b>Work</b> · pinned horizontal gallery with generative cover art</sub></p></td>
+    <td width="50%"><img alt="Contact section with full-body portrait" src="./.github/assets/screenshots/contact.webp" /><p align="center"><sub><b>Contact</b> · full-body figure with scroll parallax, live status tag and clock</sub></p></td>
   </tr>
   <tr>
     <td width="50%"><img alt="Expertise bento grid with live mini animations" src="./.github/assets/screenshots/expertise.webp" /><p align="center"><sub><b>Expertise</b> · bento grid, each card with its own live animation</sub></p></td>
     <td width="50%"><img alt="Agentic AI lab with streaming trace terminal" src="./.github/assets/screenshots/lab.webp" /><p align="center"><sub><b>Lab</b> · streaming agent trace terminal</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img alt="Filterable tech stack grid" src="./.github/assets/screenshots/stack.webp" /><p align="center"><sub><b>Stack</b> · velocity marquees and filterable icon grid</sub></p></td>
-    <td width="50%"><img alt="Contact section" src="./.github/assets/screenshots/contact.webp" /><p align="center"><sub><b>Contact</b> · magnetic copy-to-clipboard and a live local clock</sub></p></td>
+    <td colspan="2"><img alt="Filterable tech stack grid" src="./.github/assets/screenshots/stack.webp" /><p align="center"><sub><b>Stack</b> · velocity marquees and filterable icon grid</sub></p></td>
   </tr>
 </table>
 
@@ -64,7 +67,8 @@
 | Section | What happens | Built with |
 | --- | --- | --- |
 | **Preloader** | Counter `000 → 100`, letter-by-letter name reveal, curtain wipe. Once per session | Motion, `sessionStorage` |
-| **Hero** | 14,000 points on a Fibonacci sphere displaced by 3D simplex noise; bulges toward the cursor, disperses on scroll, pauses off-screen | React Three Fiber, custom GLSL |
+| **Hero** | 14,000 points on a Fibonacci sphere displaced by 3D simplex noise; bulges toward the cursor, disperses on scroll, pauses off-screen. A transparent cut-out portrait stands in front with a silhouette-masked rim light, clip reveal and depth parallax | React Three Fiber, custom GLSL, CSS masks |
+| **Particle portrait** | The photo is sampled pixel-by-pixel in the browser (~24k points); points swirl in from a cloud, scatter around the cursor and dissolve into the real photo with a scan reveal | Canvas `getImageData`, R3F orthographic camera, GLSL |
 | **Role line** | Rotating roles decoded through random glyphs | `ScrambleText` |
 | **Marquee** | Infinite text whose speed and skew follow scroll velocity | Motion `useVelocity` |
 | **About** | Paragraph words light up as you scroll; counters tick up; `whoami` terminal | GSAP ScrollTrigger scrub |
@@ -73,7 +77,7 @@
 | **Lab** | Agent trace streams line by line, then loops with a new run id | Motion `AnimatePresence` |
 | **Stack** | Two opposing logo marquees and a filterable grid with shared-layout tab pill | Motion `layoutId`, simple-icons |
 | **Journey** | Timeline line draws with scroll; entries slide in from alternating sides | Motion `useScroll` |
-| **Contact** | Magnetic buttons, copy-to-clipboard, outlined giant wordmark | Motion springs |
+| **Contact** | Full-body figure with scroll parallax and live status tag; magnetic buttons, copy-to-clipboard, outlined giant wordmark | Motion springs, `next/image` |
 | **Global** | Lenis smooth scroll, custom cursor with labels, spotlight borders, film grain, scroll progress bar, `Ctrl / ⌘ + K` palette | Lenis, GSAP ticker |
 
 </details>
@@ -102,6 +106,8 @@ npm run check
 ```
 
 **Edit your content in one place:** [`src/data/site.ts`](src/data/site.ts) holds the profile, roles, stats, expertise, projects, stack, journey and links. Components only read from it.
+
+**Change the photos:** replace the transparent PNGs in [`src/assets/photos/`](src/assets/photos) (`half-body.png` hero, `face.png` about, `full-body.png` contact, `og-portrait.png` share card) and the small `public/images/face-sample.png` (≈220 px wide) that the particle portrait samples. Keep the same file names.
 
 | Script | Does |
 | --- | --- |
@@ -158,8 +164,9 @@ src/
 │  ├─ layout/               Nav (active-section pill, hide on scroll) · CommandPalette (Ctrl/⌘ K)
 │  ├─ providers/            SmoothScroll — Lenis driven by the GSAP ticker
 │  ├─ sections/             Hero · About · Expertise · Work · Lab · Stack · Journey · Contact
-│  ├─ three/                NeuralCore — R3F canvas + GLSL simplex-noise particle shader
+│  ├─ three/                NeuralCore (particle sphere) · ParticlePortrait (photo → 24k points)
 │  └─ ui/                   Cursor · Magnetic · Preloader · TextFx · TechIcon · VelocityMarquee
+├─ assets/photos/           transparent cut-out portraits (optimised by next/image)
 ├─ data/site.ts             ← all content lives here
 ├─ hooks/                   intro state · media queries · live clock (useSyncExternalStore)
 └─ lib/icons.ts             brand glyphs from simple-icons
@@ -169,6 +176,7 @@ src/
 <summary><b>Engineering notes</b></summary>
 <br/>
 
+- **Images**: portraits are static imports served through `next/image` (AVIF/WebP, responsive sizes, blur placeholders); the share image composites the portrait at build time.
 - **Performance**: the WebGL canvas is code-split (`next/dynamic`, `ssr: false`), caps DPR at 1.75, renders only while visible and uses a seeded PRNG so geometry is built once. Fonts are self-hosted (no layout shift, no third-party requests).
 - **Rendering**: Next.js 16 with Cache Components and Partial Prefetching. Every route is prerendered static and served from Vercel's edge.
 - **Accessibility**: skip link, semantic landmarks, keyboard-operable palette and menus, visible focus rings, `aria-label`s on animated text, and reduced-motion support that disables smooth scroll, the custom cursor and reveal animations.

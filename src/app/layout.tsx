@@ -50,6 +50,7 @@ const jsonLd = {
   name: site.name,
   jobTitle: site.role,
   url: site.url,
+  image: `${site.url}/images/shehan-nirmana.jpg`,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressCountry: "LK", addressLocality: "Colombo" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "NSBM Green University" },
